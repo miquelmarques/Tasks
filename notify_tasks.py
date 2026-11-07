@@ -138,9 +138,36 @@ def build_message(sender, to_email, items):
 
 
 # ── Main ────────────────────────────────────────────────
+def read_config():
+    """Llegeix i valida la configuració de Supabase amb missatges clars."""
+    url = (os.environ.get("SUPABASE_URL") or "").strip().strip('"').strip("'").rstrip("/")
+    key = (os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").strip().strip('"').strip("'")
+    # Errors habituals: enganxar l'URL de l'API REST o sense https://
+    for suffix in ("/rest/v1", "/auth/v1"):
+        if url.endswith(suffix):
+            url = url[: -len(suffix)]
+    if url and not url.startswith("http"):
+        url = "https://" + url
+
+    problems = []
+    if not url:
+        problems.append("SUPABASE_URL està buida (crea-la a Settings → Secrets and variables → Actions → Variables).")
+    elif not url.startswith("https://") or "." not in url:
+        problems.append(f"SUPABASE_URL no té un format vàlid (comença per {url[:12]!r}, longitud {len(url)}). "
+                        "Ha de ser com https://xxxx.supabase.co")
+    if not key:
+        problems.append("SUPABASE_SERVICE_ROLE_KEY està buida (crea-la a Settings → Secrets and variables → Actions → Secrets).")
+    elif key.startswith("sb_publishable_") or '"role":"anon"' in key:
+        problems.append("SUPABASE_SERVICE_ROLE_KEY és la clau pública (anon/publishable). Cal la clau secreta (service_role o sb_secret_...).")
+    if problems:
+        raise SystemExit("❌ Configuració incorrecta:\n  - " + "\n  - ".join(problems))
+    print(f"🔗 Supabase: {url}")
+    return url, key
+
+
 def main():
     from supabase import create_client
-    sb = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_ROLE_KEY"])
+    sb = create_client(*read_config())
     today = datetime.now(TZ).date()
 
     tasks = fetch_all(sb, "tasks", "id, name, due_date, link_url, user_id, task_type, group_id")
