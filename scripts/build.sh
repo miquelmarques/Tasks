@@ -6,6 +6,17 @@
 # Variables necessàries: SUPABASE_URL, SUPABASE_KEY
 set -euo pipefail
 
+# Diagnòstic: només noms i longituds, mai els valors
+echo "== Variables de Supabase disponibles en aquest build:"
+env | cut -d= -f1 | grep -i supabase || echo "   (cap variable que contingui SUPABASE)"
+for v in SUPABASE_URL SUPABASE_KEY; do
+  if [ -n "${!v:-}" ]; then
+    echo "   $v: definida, longitud del valor = $(printf '%s' "${!v}" | wc -c)"
+  else
+    echo "   $v: NO definida o buida"
+  fi
+done
+
 : "${SUPABASE_URL:?Cal definir SUPABASE_URL}"
 : "${SUPABASE_KEY:?Cal definir SUPABASE_KEY}"
 
