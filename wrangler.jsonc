@@ -1,0 +1,9 @@
+{
+  // Worker només amb assets estàtics: publica el contingut de dist/ (generat per scripts/build.sh)
+  // El nom ha de coincidir amb el projecte de Workers de Cloudflare.
+  "name": "tasks",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
