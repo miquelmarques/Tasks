@@ -14,7 +14,7 @@
     <div class="background-blob"></div>
     <div class="container">
         <header>
-            <h1>🎓 Seguiment del Curs</h1>
+            <h1>Seguiment del Curs</h1>
             <p class="subtitle">Gestiona les tasques del grup </p>
         </header>
 
@@ -34,7 +34,7 @@
                 <input type="password" id="password" placeholder="********" autocomplete="current-password">
             </div>
             <div class="auth-buttons">
-                <button id="login-btn">🚀 Iniciar Sessió</button>
+                <button id="login-btn">Iniciar Sessió</button>
                 <button id="signup-btn" class="btn-secondary">Crear Compte</button>
             </div>
             <p style="text-align:center;font-size:0.78rem;margin-top:4px;">
@@ -47,19 +47,19 @@
             <div class="user-bar">
                 <span id="user-email"></span>
                 <div class="nav-links">
-                    <button id="add-personal-task-btn" class="btn-accent" style="padding:7px 14px;font-size:0.8rem;">➕ Tasca Personal</button>
-                    <a href="calendar.html" class="nav-link">📅 Calendari</a>
-                    <a href="stats.html" class="nav-link">📊 Estadístiques</a>
+                    <button id="add-personal-task-btn" class="btn-accent" style="padding:7px 14px;font-size:0.8rem;">Tasca Personal</button>
+                    <a href="calendar.html" class="nav-link">Calendari</a>
+                    <a href="stats.html" class="nav-link">Estadístiques</a>
                     <button id="logout-btn" class="btn-logout">Sortir</button>
                 </div>
             </div>
 
             <!-- Filter Bar -->
             <div class="filter-bar" id="filter-bar">
-                <div class="filter-tab active" data-filter="all">📋 Totes</div>
-                <div class="filter-tab" data-filter="global">🌍 Globals</div>
-                <div class="filter-tab" data-filter="group">👥 Grupals</div>
-                <div class="filter-tab" data-filter="personal">👤 Personals</div>
+                <div class="filter-tab active" data-filter="all">Totes</div>
+                <div class="filter-tab" data-filter="global">Globals</div>
+                <div class="filter-tab" data-filter="group">Grupals</div>
+                <div class="filter-tab" data-filter="personal">Personals</div>
             </div>
 
             <!-- Labels Filter -->
@@ -77,7 +77,7 @@
                 <div class="input-group" id="task-dest-group" style="display: none;">
                     <label>Tipus / Destinació de la tasca</label>
                     <select id="task-destination">
-                        <option value="personal">👤 Tasca Personal (només per a tu)</option>
+                        <option value="personal">Tasca Personal (només per a tu)</option>
                     </select>
                 </div>
                 <div class="input-group">
@@ -110,12 +110,12 @@
                     <label>Etiqueta</label>
                     <div style="display:flex;gap:8px;">
                         <select id="task-label-select" style="flex:1;"><option value="">— Sense etiqueta —</option></select>
-                        <button type="button" id="manage-labels-btn" class="btn-secondary" style="padding:8px 12px;font-size:0.75rem;">⚙️</button>
+                        <button type="button" id="manage-labels-btn" class="btn-secondary" style="padding:8px 12px;font-size:0.75rem;">Gestionar</button>
                     </div>
                 </div>
                 <div class="modal-buttons">
                     <button id="save-task-btn">Guardar</button>
-                    <button id="delete-task-modal-btn" class="btn-logout" style="display:none;">🗑️ Eliminar</button>
+                    <button id="delete-task-modal-btn" class="btn-logout" style="display:none;">Eliminar</button>
                     <button id="close-modal-btn" class="btn-secondary">Cancel·lar</button>
                 </div>
             </div>
@@ -124,12 +124,12 @@
         <!-- Modal: Manage Labels -->
         <div id="labels-modal" class="modal" style="display: none;">
             <div class="modal-content">
-                <h2>🏷️ Les meves Etiquetes</h2>
+                <h2>Les meves Etiquetes</h2>
                 <div id="labels-list"></div>
                 <div style="display:flex;gap:8px;margin-top:8px;">
                     <input type="text" id="new-label-name" placeholder="Nova etiqueta..." style="flex:1;">
                     <input type="color" id="new-label-color" value="#6366f1" style="width:44px;padding:4px;border-radius:8px;cursor:pointer;">
-                    <button id="add-label-btn" style="padding:8px 14px;font-size:0.8rem;">➕</button>
+                    <button id="add-label-btn" style="padding:8px 14px;font-size:0.8rem;">+</button>
                 </div>
                 <div class="modal-buttons" style="margin-top:12px;">
                     <button id="close-labels-modal-btn" class="btn-secondary" style="grid-column:1/-1;">Tancar</button>

@@ -103,7 +103,7 @@ window.onload = async () => {
     if (!isGlobalAdmin) {
         const titleEl = document.getElementById('admin-header-title');
         const subEl = document.getElementById('admin-header-subtitle');
-        if (titleEl) titleEl.textContent = '👥 Gestió del teu Grup';
+        if (titleEl) titleEl.textContent = 'Gestió del teu Grup';
         if (subEl) subEl.textContent = 'Afegeix alumnes al teu grup i gestiona les tasques de grup';
 
         // Ocultar pujada massiva CSV per a administradors de grup
@@ -116,21 +116,21 @@ window.onload = async () => {
 
         // Tipus de tasca disponibles per a gestor de grup
         newTaskTypeSelect.innerHTML = `
-            <option value="group">👥 Grupal (per al teu grup)</option>
-            <option value="personal">👤 Personal</option>
+            <option value="group">Grupal (per al teu grup)</option>
+            <option value="personal">Personal</option>
         `;
         groupSelectGroup.style.display = 'flex';
 
         // Personalitzar títols de pestanyes
         const tabTasks = document.getElementById('tab-btn-tasks');
         const tabGroups = document.getElementById('tab-btn-groups');
-        if (tabTasks) tabTasks.textContent = '📋 Tasques del Grup';
-        if (tabGroups) tabGroups.textContent = '👥 Membres del Grup';
+        if (tabTasks) tabTasks.textContent = 'Tasques del Grup';
+        if (tabGroups) tabGroups.textContent = 'Membres del Grup';
     } else {
         newTaskTypeSelect.innerHTML = `
-            <option value="global">🌍 Global (per a tota la classe)</option>
-            <option value="group">👥 Grupal (per a un grup concret)</option>
-            <option value="personal">👤 Personal</option>
+            <option value="global">Global (per a tota la classe)</option>
+            <option value="group">Grupal (per a un grup concret)</option>
+            <option value="personal">Personal</option>
         `;
     }
 
@@ -216,13 +216,13 @@ function renderAdminTasks(tasks) {
         const div = document.createElement('div');
         div.className = 'task-item';
 
-        const typeLabels = { global: '🌍 Global', group: '👥 Grupal', personal: '👤 Personal' };
+        const typeLabels = { global: 'Global', group: 'Grupal', personal: 'Personal' };
         const typeBadge = `<span class="task-type-badge ${task.task_type}">${typeLabels[task.task_type] || task.task_type}</span>`;
 
         let groupInfo = '';
         if (task.group_id) {
             const grp = cachedGroups.find(g => g.id === task.group_id);
-            if (grp) groupInfo = `<span style="font-size:0.75rem;color:var(--text-muted);">📂 ${escapeHtml(grp.name)}</span>`;
+            if (grp) groupInfo = `<span style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(grp.name)}</span>`;
         }
 
         const dateStr = formatDateDisplay(task.due_date);
@@ -232,17 +232,17 @@ function renderAdminTasks(tasks) {
                 <div style="display:flex;flex-direction:column;flex:1;gap:3px;">
                     <div style="display:flex;align-items:center;gap:8px;">
                         <span style="font-weight:600;">${escapeHtml(task.name)}</span>
-                        ${task.link_url ? `<a href="${escapeHtml(task.link_url)}" target="_blank" class="link-btn">🔗</a>` : ''}
+                        ${task.link_url ? `<a href="${escapeHtml(task.link_url)}" target="_blank" class="link-btn">Enllaç</a>` : ''}
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                        <span style="font-size:0.75rem;color:var(--text-muted);">📅 ${dateStr}</span>
+                        <span style="font-size:0.75rem;color:var(--text-muted);">${dateStr}</span>
                         ${typeBadge}
                         ${groupInfo}
                     </div>
                 </div>
                 <div style="display:flex;gap:6px;">
-                    <button class="btn-edit" style="padding:5px 10px;font-size:0.75rem;background:var(--bg-color);border:1px solid var(--border);border-radius:6px;cursor:pointer;">✏️</button>
-                    <button class="btn-delete" style="padding:5px 10px;font-size:0.75rem;background:var(--danger-light);color:var(--danger);border:1px solid var(--danger);border-radius:6px;cursor:pointer;">🗑️</button>
+                    <button class="btn-edit" style="padding:5px 10px;font-size:0.75rem;background:var(--bg-color);border:1px solid var(--border);border-radius:6px;cursor:pointer;">Editar</button>
+                    <button class="btn-delete" style="padding:5px 10px;font-size:0.75rem;background:var(--danger-light);color:var(--danger);border:1px solid var(--danger);border-radius:6px;cursor:pointer;">Esborrar</button>
                 </div>
             </div>
         `;
@@ -370,7 +370,7 @@ async function handleCSVUpload() {
         if (error) {
             alert("Error pujant CSV: " + error.message);
         } else {
-            alert(`✅ ${tasksToInsert.length} tasques afegides.`);
+            alert(`${tasksToInsert.length} tasques afegides.`);
             csvFileInput.value = "";
             loadAdminTasks();
         }
@@ -438,7 +438,7 @@ function renderGroups() {
             const email = user
                 ? (user.username ? `@${user.username}` : (user.email || user.display_name))
                 : m.user_id.substring(0, 8);
-            const adminBadge = m.is_admin ? '⭐ Admin' : '';
+            const adminBadge = m.is_admin ? 'Admin' : '';
             return `
                 <span class="member-chip ${m.is_admin ? 'admin' : ''}">
                     ${escapeHtml(email)} ${adminBadge}
@@ -448,14 +448,14 @@ function renderGroups() {
         }).join('');
 
         const deleteBtnHtml = isGlobalAdmin 
-            ? `<button class="btn-delete-group" style="padding:4px 10px;font-size:0.75rem;background:var(--danger-light);color:var(--danger);border:1px solid var(--danger);box-shadow:none;" data-group-id="${grp.id}">🗑️</button>` 
+            ? `<button class="btn-delete-group" style="padding:4px 10px;font-size:0.75rem;background:var(--danger-light);color:var(--danger);border:1px solid var(--danger);box-shadow:none;" data-group-id="${grp.id}">Eliminar</button>` 
             : '';
 
         card.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;">
-                <h4>📂 ${escapeHtml(grp.name)}</h4>
+                <h4>${escapeHtml(grp.name)}</h4>
                 <div style="display:flex;gap:6px;">
-                    <button class="btn-add-member" style="padding:4px 10px;font-size:0.75rem;" data-group-id="${grp.id}">➕ Afegir Membre</button>
+                    <button class="btn-add-member" style="padding:4px 10px;font-size:0.75rem;" data-group-id="${grp.id}">Afegir Membre</button>
                     ${deleteBtnHtml}
                 </div>
             </div>
@@ -608,7 +608,7 @@ async function createUser() {
         return;
     }
 
-    alert(`✅ Usuari ${email} creat. Ja pot iniciar sessió${username ? ` amb el correu o amb l'usuari "${username}"` : ''}.`);
+    alert(`Usuari ${email} creat. Ja pot iniciar sessió${username ? ` amb el correu o amb l'usuari "${username}"` : ''}.`);
     emailInput.value = '';
     passInput.value = '';
     nameInput.value = '';
@@ -635,7 +635,7 @@ async function loadUnconfirmedUsers() {
         row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);';
         row.innerHTML = `
             <span style="flex:1;font-size:0.85rem;">${escapeHtml(u.email)}</span>
-            <button style="padding:4px 10px;font-size:0.75rem;">✅ Confirmar</button>
+            <button style="padding:4px 10px;font-size:0.75rem;">Confirmar</button>
         `;
         row.querySelector('button').addEventListener('click', async () => {
             const { error: cErr } = await supabaseClient.rpc('admin_confirm_user', { p_user_id: u.id });

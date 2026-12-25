@@ -90,7 +90,7 @@ function buildEvents() {
 
         return {
             id: String(task.id),
-            title: task.name + (completed ? ' ✓' : ''),
+            title: task.name + (completed ? ' (feta)' : ''),
             start: dateStr,
             allDay: true, // Only day, no time!
             backgroundColor: color,

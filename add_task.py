@@ -38,9 +38,9 @@ def add_new_task(task_text):
     
     put_res = requests.put(url, headers=headers, json=payload)
     if put_res.status_code == 200:
-        print(f"✅ Tasca '{task_text}' afegida amb èxit!")
+        print(f"Tasca '{task_text}' afegida amb èxit!")
     else:
-        print(f"❌ Error: {put_res.text}")
+        print(f"Error: {put_res.text}")
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:

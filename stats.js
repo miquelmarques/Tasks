@@ -80,9 +80,9 @@ function computeAndRenderStats(tasks, progress) {
     let pending = 0;
 
     const byType = {
-        global: { total: 0, completed: 0, label: '🌍 Globals' },
-        group: { total: 0, completed: 0, label: '👥 Grupals' },
-        personal: { total: 0, completed: 0, label: '👤 Personals' }
+        global: { total: 0, completed: 0, label: 'Globals' },
+        group: { total: 0, completed: 0, label: 'Grupals' },
+        personal: { total: 0, completed: 0, label: 'Personals' }
     };
 
     visibleTasks.forEach(task => {

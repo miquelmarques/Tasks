@@ -1,34 +1,34 @@
-# 🎓 Dashboard de Seguiment de Tasques - ASIX2A
+# Dashboard de Seguiment de Tasques - ASIX2A
 
 Aquesta aplicació és una eina integral de gestió de tasques dissenyada específicament per al grup de classe de **ASIX2A**, amb l'objectiu de facilitar l'organització, el seguiment i l'anàlisi dels entregables i activitats del curs.
 
-## 🚀 Funcionalitats Principals
+## Funcionalitats Principals
 
 L'aplicació permet gestionar el progrés acadèmic mitjançant tres modalitats de tasques:
 
-### 🌍 1. Tasques Globals
+### 1. Tasques Globals
 * **Per a tothom:** L'administrador crea tasques que apareixen per a tots els alumnes del grup de classe.
 * **Seguiment Individual:** Cada alumne pot marcar com a "completada" la tasca per al seu propi perfil.
-* **Control de venciment:** Avisos visuals clars per data (🔴 Vencuda, ⚠️ Urgent, 📅 Pròxima).
+* **Control de venciment:** Avisos visuals clars per data (Vencuda, Urgent, Pròxima).
 
-### 👥 2. Tasques Grupals
+### 2. Tasques Grupals
 * **Grups de Treball:** L'administrador crea grups (ex: *Projecte M04*, *Pràctica Final*) i afegeix alumnes.
 * **Administrador de Tasca/Grup:** Dins de cada grup es pot assignar un o diversos membres com a administradors del grup.
 * **Privadesa Grupal:** Només els membres del grup veuen i poden completar les tasques del seu grup.
 
-### 👤 3. Tasques Personals
+### 3. Tasques Personals
 * **Autonomia:** Cada usuari pot crear les seves pròpies tasques privades.
 * **Etiquetes i Filtres:** Crea etiquetes personalitzades (amb colors) i assigna-les a les teves tasques per filtrar ràpidament.
 * **Personalització:** Afegeix enllaços propis i colors per categoritzar-les.
 
 ---
 
-## 📅 Visió per Dies (Sense Hora)
+## Visió per Dies (Sense Hora)
 Totes les tasques es gestionen exclusivament a nivell de **data (dia/mes/any)**, eliminant la confusió d'hores específiques. Tant al tauler principal com al calendari es mostren per dies complets.
 
 ---
 
-## 📊 Índex Estadístic (`stats.html`)
+## Índex Estadístic (`stats.html`)
 Pàgina de mètriques i analítica per fer seguiment del progrés:
 * **KPIs Clau:** Total de tasques, completades, pendents i vençudes.
 * **Barra de Progrés Global:** Percentatge general de feina completada.
@@ -37,7 +37,7 @@ Pàgina de mètriques i analítica per fer seguiment del progrés:
 
 ---
 
-## 🛠️ Tecnologies Utilitzades
+## Tecnologies Utilitzades
 
 * **Frontend:** HTML5, CSS3 modern (variables, grid, flexbox, animacions), JavaScript ES6+.
 * **Llibreries:**
@@ -49,7 +49,7 @@ Pàgina de mètriques i analítica per fer seguiment del progrés:
 
 ---
 
-## 🗄️ Configuració de la Base de Dades
+## Configuració de la Base de Dades
 
 Per aplicar les noves taules i funcionalitats a PostgreSQL (Supabase):
 

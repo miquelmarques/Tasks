@@ -7,7 +7,7 @@ const SUPABASE_KEY = '__SUPABASE_KEY__';
 
 const configOk = SUPABASE_URL.startsWith('http') && !SUPABASE_KEY.startsWith('__');
 if (!configOk) {
-    console.error("❌ ERROR: Les variables de Supabase no s'han injectat.");
+    console.error("ERROR: Les variables de Supabase no s'han injectat.");
 }
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -276,7 +276,7 @@ async function checkAdminStatus() {
             const adminBtn = document.createElement('a');
             adminBtn.id = 'admin-link';
             adminBtn.href = 'admin.html';
-            adminBtn.textContent = '⚙️ Gestió';
+            adminBtn.textContent = 'Gestió';
             adminBtn.className = 'btn-admin';
             navLinks.insertBefore(adminBtn, navLinks.firstChild);
         }
@@ -375,10 +375,10 @@ function renderTasks() {
 
     // Categorize
     const categories = {
-        overdue: { title: "🔴 Vencudes / Urgents", icon: "urgent", tasks: [] },
-        upcoming: { title: "📅 Pròximes", icon: "upcoming", tasks: [] },
-        noDate: { title: "⚪ Sense data", icon: "nodate", tasks: [] },
-        completed: { title: "✅ Completades", icon: "done", tasks: [] }
+        overdue: { title: "Vencudes / Urgents", icon: "urgent", tasks: [] },
+        upcoming: { title: "Pròximes", icon: "upcoming", tasks: [] },
+        noDate: { title: "Sense data", icon: "nodate", tasks: [] },
+        completed: { title: "Completades", icon: "done", tasks: [] }
     };
 
     filtered.forEach(task => {
@@ -415,25 +415,25 @@ function renderTasks() {
                 const diff = daysDiff(task.due_date);
                 const dateStr = formatDateDisplay(task.due_date);
                 let cls = 'normal';
-                let prefix = '📅';
+                let prefix = '';
                 if (isChecked) { cls = 'done'; }
-                else if (diff < 0) { cls = 'urgent'; prefix = '🔴'; }
-                else if (diff === 0) { cls = 'urgent'; prefix = '⚠️ AVUI!'; }
-                else if (diff <= 2) { cls = 'warning'; prefix = '⚠️'; }
+                else if (diff < 0) { cls = 'urgent'; prefix = ''; }
+                else if (diff === 0) { cls = 'urgent'; prefix = 'AVUI!'; }
+                else if (diff <= 2) { cls = 'warning'; prefix = ''; }
                 dateHtml = `<span class="task-date ${cls}">${prefix} ${dateStr}</span>`;
             } else {
-                dateHtml = '<span class="task-date normal">📅 Sense data</span>';
+                dateHtml = '<span class="task-date normal">Sense data</span>';
             }
 
             // Type badge
-            const typeLabels = { global: '🌍 Global', group: '👥 Grupal', personal: '👤 Personal' };
+            const typeLabels = { global: 'Global', group: 'Grupal', personal: 'Personal' };
             const typeBadge = `<span class="task-type-badge ${task.task_type}">${typeLabels[task.task_type] || task.task_type}</span>`;
 
             // Group name
             let groupName = '';
             if (task.task_type === 'group' && task.group_id) {
                 const grp = allGroups.find(g => g.id === task.group_id);
-                if (grp) groupName = `<span style="font-size:0.7rem;color:var(--text-muted);">📂 ${escapeHtml(grp.name)}</span>`;
+                if (grp) groupName = `<span style="font-size:0.7rem;color:var(--text-muted);">${escapeHtml(grp.name)}</span>`;
             }
 
             // Labels
@@ -448,7 +448,7 @@ function renderTasks() {
 
             // Link button
             const linkHtml = personalLink
-                ? `<a href="${escapeHtml(personalLink)}" target="_blank" class="link-btn" title="Obrir enllaç">🔗</a>`
+                ? `<a href="${escapeHtml(personalLink)}" target="_blank" class="link-btn" title="Obrir enllaç">Enllaç</a>`
                 : '';
 
             const div = document.createElement('div');
@@ -475,7 +475,7 @@ function renderTasks() {
                     </div>
                     <div class="task-actions">
                         ${linkHtml}
-                        <button class="edit-task-btn">✏️</button>
+                        <button class="edit-task-btn">Editar</button>
                     </div>
                 </div>
             `;
@@ -529,11 +529,11 @@ function openTaskModal(id = null, name = '', date = '', color = '', canEditFull 
     const destSelect = document.getElementById('task-destination');
     if (destGroup && destSelect) {
         if (!id && myAdminGroupIds.length > 0) {
-            destSelect.innerHTML = '<option value="personal">👤 Tasca Personal (només per a tu)</option>';
+            destSelect.innerHTML = '<option value="personal">Tasca Personal (només per a tu)</option>';
             myAdminGroupIds.forEach(gid => {
                 const grp = allGroups.find(g => g.id === gid);
                 const gname = grp ? grp.name : `Grup #${gid}`;
-                destSelect.innerHTML += `<option value="group_${gid}">👥 Grupal: ${escapeHtml(gname)}</option>`;
+                destSelect.innerHTML += `<option value="group_${gid}">Grupal: ${escapeHtml(gname)}</option>`;
             });
             destGroup.style.display = 'flex';
         } else {
@@ -732,7 +732,7 @@ function renderLabelsBar() {
         return;
     }
     labelsBar.style.display = 'flex';
-    labelsBar.innerHTML = '<span style="font-size:0.78rem;font-weight:600;color:var(--text-muted);margin-right:4px;">🏷️ Etiquetes:</span>';
+    labelsBar.innerHTML = '<span style="font-size:0.78rem;font-weight:600;color:var(--text-muted);margin-right:4px;">Etiquetes:</span>';
 
     // "All" button
     const allBtn = document.createElement('div');
@@ -781,7 +781,7 @@ function openLabelsModal() {
         item.innerHTML = `
             <span class="task-label-tag" style="background:${escapeHtml(lbl.color)}">${escapeHtml(lbl.name)}</span>
             <span style="flex:1;"></span>
-            <button class="delete-label-btn" data-id="${lbl.id}" style="padding:4px 10px;font-size:0.7rem;background:var(--danger-light);color:var(--danger);border:1px solid var(--danger);box-shadow:none;">🗑️</button>
+            <button class="delete-label-btn" data-id="${lbl.id}" style="padding:4px 10px;font-size:0.7rem;background:var(--danger-light);color:var(--danger);border:1px solid var(--danger);box-shadow:none;">Eliminar</button>
         `;
         item.querySelector('.delete-label-btn').addEventListener('click', () => handleDeleteLabel(lbl.id));
         list.appendChild(item);

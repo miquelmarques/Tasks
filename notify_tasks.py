@@ -89,19 +89,19 @@ def build_digest(tasks, progress, members, users, groups, today):
 # ── Correu ──────────────────────────────────────────────
 def when_text(days):
     if days < 0:
-        return f"🔴 Vençuda fa {-days} dia{'s' if days < -1 else ''}"
+        return f"Vençuda fa {-days} dia{'s' if days < -1 else ''}"
     if days == 0:
-        return "⚠️ Venç AVUI"
+        return "Venç AVUI"
     if days == 1:
-        return "⚠️ Venç demà"
-    return f"📅 Venç en {days} dies"
+        return "Venç demà"
+    return f"Venç en {days} dies"
 
 
 def build_message(sender, to_email, items):
     n = len(items)
-    subject = (f"📋 Tens {n} tasques pendents aquests dies" if n > 1
-               else "📋 Tens 1 tasca pendent aquests dies")
-    type_lbl = {"global": "🌍 Global", "group": "👥 Grupal", "personal": "👤 Personal"}
+    subject = (f"Tens {n} tasques pendents aquests dies" if n > 1
+               else "Tens 1 tasca pendent aquests dies")
+    type_lbl = {"global": "Global", "group": "Grupal", "personal": "Personal"}
 
     text_lines, html_rows = [], []
     for days, task, gname in items:
@@ -109,7 +109,7 @@ def build_message(sender, to_email, items):
         kind = type_lbl.get(task.get("task_type") or "global", "")
         extra = f" · {gname}" if gname else ""
         text_lines.append(f"- {task['name']} — {when_text(days)} ({due}) [{kind}{extra}]")
-        link = (f' <a href="{escape(task["link_url"])}">🔗</a>' if task.get("link_url") else "")
+        link = (f' <a href="{escape(task["link_url"])}"></a>' if task.get("link_url") else "")
         color = "#dc2626" if days <= 0 else ("#d97706" if days == 1 else "#334155")
         html_rows.append(
             f'<tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;">'
@@ -123,7 +123,7 @@ def build_message(sender, to_email, items):
             f"no les has marcat com a completades:\n\n" + "\n".join(text_lines) +
             f"\n\nObre el dashboard: {SITE_URL}\n")
     html = f"""<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#0f172a;">
-<h2 style="margin-bottom:4px;">📋 Tasques pendents</h2>
+<h2 style="margin-bottom:4px;">Tasques pendents</h2>
 <p>Aquestes tasques et vencen en els pròxims {WINDOW} dies i encara no les has marcat com a completades:</p>
 <table style="width:100%;border-collapse:collapse;font-size:14px;">{''.join(html_rows)}</table>
 <p style="margin-top:20px;"><a href="{escape(SITE_URL)}" style="background:#4f46e5;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;">Obrir el dashboard</a></p>
@@ -160,8 +160,8 @@ def read_config():
     elif key.startswith("sb_publishable_") or '"role":"anon"' in key:
         problems.append("SUPABASE_SERVICE_ROLE_KEY és la clau pública (anon/publishable). Cal la clau secreta (service_role o sb_secret_...).")
     if problems:
-        raise SystemExit("❌ Configuració incorrecta:\n  - " + "\n  - ".join(problems))
-    print(f"🔗 Supabase: {url}")
+        raise SystemExit("Configuració incorrecta:\n  - " + "\n  - ".join(problems))
+    print(f"Supabase: {url}")
     return url, key
 
 
@@ -177,14 +177,14 @@ def main():
     users = fetch_users(sb)
 
     digest = build_digest(tasks, progress, members, users, groups, today)
-    print(f"📅 {today} — finestra {WINDOW} dies — {len(digest)} usuari(s) a avisar")
+    print(f"{today} — finestra {WINDOW} dies — {len(digest)} usuari(s) a avisar")
     if not digest:
         return
 
     sender = os.environ.get("SMTP_USER", "dry-run@example.com")
     if DRY_RUN:
         for uid, items in digest.items():
-            print(f"\n✉️  {users[uid]} ({len(items)} tasques)")
+            print(f"\n{users[uid]} ({len(items)} tasques)")
             for days, task, _ in items:
                 print(f"   - {task['name']}: {when_text(days)}")
         return
@@ -196,10 +196,10 @@ def main():
         for uid, items in digest.items():
             try:
                 server.send_message(build_message(sender, users[uid], items))
-                print(f"✅ {users[uid]}: {len(items)} tasca/ques")
+                print(f"{users[uid]}: {len(items)} tasca/ques")
             except Exception as e:
                 errors += 1
-                print(f"❌ {users[uid]}: {e}")
+                print(f"{users[uid]}: {e}")
     if errors:
         raise SystemExit(f"{errors} correu(s) no s'han pogut enviar")
 
